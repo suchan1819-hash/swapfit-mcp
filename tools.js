@@ -91,7 +91,7 @@ export const TOOLS = [
   {
     name: "list_exercises",
     title: "지원 운동 목록",
-    description: "스왑핏이 판단할 수 있는 운동 25가지와 부위 7곳을 돌려준다.",
+    description: "스왑핏이 판단할 수 있는 운동 42가지와 부위 7곳을 돌려준다.",
     inputSchema: { type: "object", properties: {} },
   },
 ];
