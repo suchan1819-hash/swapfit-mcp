@@ -1,0 +1,17 @@
+import { handle } from "./server.js";
+const call = async (m) => { const r = await handle(new Request("http://x/mcp",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(m)})); return r.status===202?202:r.json(); };
+const t = async (name,args)=> (await call({jsonrpc:"2.0",id:3,method:"tools/call",params:{name,arguments:args}})).result;
+const S=r=>r.structuredContent;
+console.log((await call({jsonrpc:"2.0",id:1,method:"initialize",params:{protocolVersion:"2025-06-18"}})).result.serverInfo.title);
+console.log((await call({jsonrpc:"2.0",id:2,method:"tools/list"})).result.tools.map(x=>x.name).join(","));
+let r=S(await t("check_pain",{exercise:"벤치프레스",pain_area:"어깨 앞쪽",severity:5,pain_type:["pinch"]})); console.log("1",r.decision,"|",r.swaps.map(s=>s.name).join(" / "));
+r=S(await t("check_pain",{exercise:"스쿼트",pain_area:"무릎",severity:2,pain_type:["dull"]})); console.log("2",r.decision,"|",r.form_check[0],"|",r.load);
+r=S(await t("check_pain",{exercise:"데드리프트",pain_area:"허리",severity:4})); console.log("3",r.decision,"|",r.swaps[0].name);
+r=S(await t("check_pain",{exercise:"랫풀다운",pain_area:"허리",severity:6,pain_type:["numb"]})); console.log("4",r.decision,r.see_doctor,r.why);
+r=S(await t("adjust_workout",{workout:["벤치프레스","인클라인 덤벨프레스","딥스","케이블 푸시다운","크런치"],pain_area:"어깨",severity:5})); console.log("5",r.summary); r.plan.forEach(p=>console.log("  ",p.order,p.exercise||p.input,p.action,p.replace_with||""));
+r=S(await t("adjust_workout",{workout:"스쿼트, 레그프레스, 레그 컬, 바벨컬",pain_area:"무릎",severity:8})); console.log("6",r.summary,r.see_doctor);
+r=S(await t("swap_exercise",{exercise:"오버헤드 프레스",pain_area:"어깨"})); console.log("7",r.swaps.map(s=>s.name).join(" / "));
+console.log("8",(await t("check_pain",{exercise:"줄넘기",pain_area:"무릎",severity:3})).isError);
+console.log("9",(await t("check_pain",{exercise:"스쿼트",pain_area:"발목",severity:3})).content[0].text);
+r=S(await t("check_pain",{exercise:"바벨컬",pain_area:"무릎",severity:2})); console.log("10",r.decision,r.form_check[0]);
+console.log("11",S(await t("get_warmup",{pain_area:"허리"})).warmup.map(w=>w.name).join(" / "));
