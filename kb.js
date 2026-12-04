@@ -1,4 +1,19 @@
+// 스왑핏 지식 베이스 - 10년 차 트레이너(이수찬)의 현장 기준을 규칙으로 옮김
+// 패턴(동작 유형) × 통증 부위 → 자세 점검, 대체 운동
 
+export const AREAS = {
+  shoulder: { name: "어깨", alias: ["어깨", "회전근", "날개뼈", "견갑", "shoulder"] },
+  elbow: { name: "팔꿈치", alias: ["팔꿈치", "엘보", "elbow"] },
+  wrist: { name: "손목", alias: ["손목", "wrist"] },
+  lowback: { name: "허리", alias: ["허리", "요추", "골반", "low back", "lowback", "back"] },
+  knee: { name: "무릎", alias: ["무릎", "슬개", "knee"] },
+  hip: { name: "고관절", alias: ["고관절", "엉덩이", "사타구니", "서혜부", "hip"] },
+  neck: { name: "목", alias: ["목", "승모", "neck"] },
+};
+
+// pattern: push_h(수평 밀기) push_v(수직 밀기) raise(레이즈) pull_v pull_h squat lunge legpress knee_ext leg_curl hinge glute curl tri dip pushup core shrug
+export const EXERCISES = [
+  { id: "bench", name: "바벨 벤치프레스", pattern: "push_h", alias: ["벤치", "벤치프레스", "bench"] },
   { id: "decline", name: "디클라인 벤치프레스", pattern: "push_h", alias: ["디클라인"] },
   { id: "db_shoulder", name: "덤벨 숄더프레스", pattern: "push_v", alias: ["덤벨 숄더프레스", "덤벨 숄더 프레스", "덤벨숄더", "아놀드"] },
   { id: "machine_shoulder", name: "머신 숄더프레스", pattern: "push_v", alias: ["머신 숄더프레스", "머신 숄더 프레스", "머신숄더"] },
@@ -15,22 +30,7 @@
   { id: "hammer", name: "해머 컬", pattern: "curl", alias: ["해머"] },
   { id: "preacher", name: "프리처 컬", pattern: "curl", alias: ["프리처"] },
   { id: "oh_ext", name: "오버헤드 트라이셉스 익스텐션", pattern: "tri", alias: ["오버헤드 익스텐션", "오버헤드 트라이", "오버헤드 삼두"] },
-  { id: "leg_raise", name: "레그 레이즈", pattern: "core", alias: ["레그레이즈", "레그 레이즈", "행잉"] },// 스왑핏 지식 베이스 - 10년 차 트레이너(이수찬)의 현장 기준을 규칙으로 옮김
-// 패턴(동작 유형) × 통증 부위 → 자세 점검, 대체 운동
-
-export const AREAS = {
-  shoulder: { name: "어깨", alias: ["어깨", "회전근", "날개뼈", "견갑", "shoulder"] },
-  elbow: { name: "팔꿈치", alias: ["팔꿈치", "엘보", "elbow"] },
-  wrist: { name: "손목", alias: ["손목", "wrist"] },
-  lowback: { name: "허리", alias: ["허리", "요추", "골반", "low back", "lowback", "back"] },
-  knee: { name: "무릎", alias: ["무릎", "슬개", "knee"] },
-  hip: { name: "고관절", alias: ["고관절", "엉덩이", "사타구니", "서혜부", "hip"] },
-  neck: { name: "목", alias: ["목", "승모", "neck"] },
-};
-
-// pattern: push_h(수평 밀기) push_v(수직 밀기) raise(레이즈) pull_v pull_h squat lunge legpress knee_ext leg_curl hinge glute curl tri dip pushup core shrug
-export const EXERCISES = [
-  { id: "bench", name: "바벨 벤치프레스", pattern: "push_h", alias: ["벤치", "벤치프레스", "bench"] },
+  { id: "leg_raise", name: "레그 레이즈", pattern: "core", alias: ["레그레이즈", "레그 레이즈", "행잉"] },
   { id: "incline", name: "인클라인 벤치프레스", pattern: "push_h", alias: ["인클라인", "인클라인 덤벨", "인클라인 벤치"] },
   { id: "db_bench", name: "덤벨 벤치프레스", pattern: "push_h", alias: ["덤벨 벤치", "덤벨프레스", "덤벨 프레스"] },
   { id: "chest_press", name: "머신 체스트프레스", pattern: "push_h", alias: ["체스트프레스", "체스트 프레스"] },
