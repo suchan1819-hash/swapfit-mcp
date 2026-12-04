@@ -1,4 +1,21 @@
-// 스왑핏 지식 베이스 - 10년 차 트레이너(이수찬)의 현장 기준을 규칙으로 옮김
+
+  { id: "decline", name: "디클라인 벤치프레스", pattern: "push_h", alias: ["디클라인"] },
+  { id: "db_shoulder", name: "덤벨 숄더프레스", pattern: "push_v", alias: ["덤벨 숄더프레스", "덤벨 숄더 프레스", "덤벨숄더", "아놀드"] },
+  { id: "machine_shoulder", name: "머신 숄더프레스", pattern: "push_v", alias: ["머신 숄더프레스", "머신 숄더 프레스", "머신숄더"] },
+  { id: "assisted_pullup", name: "어시스트 풀업", pattern: "pull_v", alias: ["어시스트", "어시스티드"] },
+  { id: "one_arm_row", name: "원암 덤벨 로우", pattern: "pull_h", alias: ["원암", "덤벨 로우", "덤벨로우"] },
+  { id: "tbar_row", name: "티바 로우", pattern: "pull_h", alias: ["티바"] },
+  { id: "front_squat", name: "프론트 스쿼트", pattern: "squat", alias: ["프론트 스쿼트", "프론트스쿼트"] },
+  { id: "hack_squat", name: "핵 스쿼트", pattern: "squat", alias: ["핵스쿼트", "핵 스쿼트"] },
+  { id: "smith_squat", name: "스미스머신 스쿼트", pattern: "squat", alias: ["스미스 스쿼트", "스미스스쿼트", "스미스머신 스쿼트"] },
+  { id: "sumo", name: "스모 데드리프트", pattern: "hinge", alias: ["스모"] },
+  { id: "goodmorning", name: "굿모닝", pattern: "hinge", alias: ["굿모닝"] },
+  { id: "glute_bridge", name: "글루트 브릿지", pattern: "glute", alias: ["브릿지", "글루트"] },
+  { id: "db_curl", name: "덤벨 컬", pattern: "curl", alias: ["덤벨 컬", "덤벨컬"] },
+  { id: "hammer", name: "해머 컬", pattern: "curl", alias: ["해머"] },
+  { id: "preacher", name: "프리처 컬", pattern: "curl", alias: ["프리처"] },
+  { id: "oh_ext", name: "오버헤드 트라이셉스 익스텐션", pattern: "tri", alias: ["오버헤드 익스텐션", "오버헤드 트라이", "오버헤드 삼두"] },
+  { id: "leg_raise", name: "레그 레이즈", pattern: "core", alias: ["레그레이즈", "레그 레이즈", "행잉"] },// 스왑핏 지식 베이스 - 10년 차 트레이너(이수찬)의 현장 기준을 규칙으로 옮김
 // 패턴(동작 유형) × 통증 부위 → 자세 점검, 대체 운동
 
 export const AREAS = {
